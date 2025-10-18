@@ -1,0 +1,12 @@
+
+FROM gcc:latest
+
+WORKDIR /app
+
+COPY . .
+
+RUN gcc -o server ./proxy_server_with_cache.c.c
+
+EXPOSE 8080
+
+CMD ["./server"]
